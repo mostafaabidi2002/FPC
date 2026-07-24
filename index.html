@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FPC OS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#0f172a;
+
+color:#fff;
+
+display:flex;
+
+justify-content:center;
+
+padding:25px;
+
+min-height:100vh;
+
+}
+
+.container{
+
+width:100%;
+
+max-width:520px;
+
+}
+
+.card{
+
+background:#1e293b;
+
+padding:20px;
+
+border-radius:22px;
+
+margin-bottom:18px;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.35);
+
+transition:.25s;
+
+}
+
+.card:hover{
+
+transform:translateY(-3px);
+
+}
+
+.logo{
+
+text-align:center;
+
+font-size:36px;
+
+color:#FFD54F;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#94a3b8;
+
+margin-bottom:20px;
+
+}
+
+#balance{
+
+font-size:54px;
+
+text-align:center;
+
+color:#FFD54F;
+
+margin-bottom:8px;
+
+}
+
+.minutes{
+
+text-align:center;
+
+font-size:17px;
+
+color:#22c55e;
+
+margin-bottom:5px;
+
+}
+
+h3{
+
+margin-bottom:18px;
+
+font-size:22px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:12px;
+
+}
+
+button{
+
+border:none;
+
+padding:15px;
+
+border-radius:16px;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+button:hover{
+
+transform:scale(1.03);
+
+}
+
+.income{
+
+background:#16a34a;
+
+color:white;
+
+}
+
+.income:hover{
+
+background:#22c55e;
+
+}
+
+.expense{
+
+background:#dc2626;
+
+color:white;
+
+}
+
+.expense:hover{
+
+background:#ef4444;
+
+}
+
+#history{
+
+max-height:250px;
+
+overflow-y:auto;
+
+}
+
+.item{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:12px;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+font-size:14px;
+
+}
+
+footer{
+
+text-align:center;
+
+color:#64748b;
+
+font-size:13px;
+
+margin-top:25px;
+
+}
+
+::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#334155;
+
+border-radius:20px;
+
+}
+
+@media(max-width:600px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+#balance{
+
+font-size:44px;
+
+}
+
+.logo{
+
+font-size:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Wallet -->
+
+<div class="card">
+
+<h1 class="logo">
+
+🪙 FPC OS
+
+</h1>
+
+<p class="subtitle">
+
+Finance Point Coin Operating System
+
+</p>
+
+<h2 id="balance">
+
+0 FPC
+
+</h2>
+
+<p class="minutes">
+
+0 Minutes Available
+
+</p>
+
+</div>
+
+<!-- Income -->
+
+<div class="card">
+
+<h3>
+
+💰 Earn Coin
+
+</h3>
+
+<div class="grid">
+
+<button id="mainStudy" class="income">
+
+📚 Main Source
+
++2 FPC
+
+</button>
+
+<button id="language" class="income">
+
+🌍 Language Package
+
++3 FPC
+
+</button>
+
+<button id="expert" class="income">
+
+🧠 Expert Nurses
+
++1 FPC
+
+</button>
+
+<button id="tests" class="income">
+
+📝 5 Analytical Tests
+
++1 FPC
+
+</button>
+
+<button id="tol" class="income">
+
+⏱ 1 Hour TOL
+
++2 FPC
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Expense -->
+
+<div class="card">
+
+<h3>
+
+🎮 Spend Coin
+
+</h3>
+
+<div class="grid">
+
+<button id="film" class="expense">
+
+🎬 Film
+
+−1
+
+</button>
+
+<button id="podcast" class="expense">
+
+🎧 Podcast
+
+−1
+
+</button>
+
+<button id="gaming" class="expense">
+
+🎮 Gaming
+
+−1
+
+</button>
+
+<button id="scroll" class="expense">
+
+📱 Scrolling
+
+−1.5
+
+</button>
+
+</div>
+
+</div>
+
+<!-- History -->
+
+<div class="card">
+
+<h3>
+
+📜 Transaction History
+
+</h3>
+
+<div id="history">
+
+</div>
+
+</div>
+
+<footer>
+
+FPC OS v1.0
+
+<br>
+
+Earn Your Time.
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+
+</body>
+
+</html>
